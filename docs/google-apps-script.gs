@@ -4,16 +4,18 @@
  * Setup:
  * 1. Create a new Google Sheet for RSVP responses.
  * 2. Open Extensions -> Apps Script.
- * 3. Replace the default code with this file.
+ * 3. Replace the default code with this file and Save (Ctrl+S).
  * 4. Click Deploy -> New deployment -> Type: "Web app".
  *    - Execute as: Me
  *    - Who has access: Anyone
- * 5. Authorize and copy the Web App URL into `.env.local` as `GOOGLE_SHEETS_WEBHOOK_URL`.
+ * 5. Authorize and copy the Web App URL (ends with /exec).
+ * 6. Paste it into `.env.local` as `GOOGLE_SHEETS_WEBHOOK_URL`.
  */
 
 const SHEET_NAME = "RSVP";
+const TIMEZONE = "Asia/Jakarta";
 const HEADERS = [
-  "Submitted At",
+  "Submitted At (WIB)",
   "Name",
   "Attendance",
   "Notes",
@@ -30,8 +32,17 @@ function getOrCreateSheet() {
 
   if (sheet.getLastRow() === 0) {
     sheet.appendRow(HEADERS);
-    sheet.getRange(1, 1, 1, HEADERS.length).setFontWeight("bold");
+    const headerRange = sheet.getRange(1, 1, 1, HEADERS.length);
+    headerRange
+      .setFontWeight("bold")
+      .setBackground("#FFD866")
+      .setFontColor("#223C64");
     sheet.setFrozenRows(1);
+    sheet.setColumnWidth(1, 175);
+    sheet.setColumnWidth(2, 220);
+    sheet.setColumnWidth(3, 140);
+    sheet.setColumnWidth(4, 340);
+    sheet.setColumnWidth(5, 220);
   }
 
   return sheet;
@@ -102,8 +113,14 @@ function doPost(e) {
       });
     }
 
+    const formattedTime = Utilities.formatDate(
+      new Date(),
+      TIMEZONE,
+      "yyyy-MM-dd HH:mm:ss"
+    );
+
     sheet.appendRow([
-      data.submittedAt || new Date().toISOString(),
+      formattedTime,
       fullName,
       attendance,
       notes,

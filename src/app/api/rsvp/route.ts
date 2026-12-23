@@ -71,7 +71,12 @@ export async function POST(request: Request) {
       result = null;
     }
 
-    if (!response.ok || result?.ok === false) {
+    if (!response.ok || result?.ok !== true) {
+      if (rawText.trim().startsWith("<")) {
+        console.error(
+          "[RSVP] Google Apps Script returned HTML instead of JSON. Make sure deployment is a Web App with 'Who has access: Anyone' and URL ends with /exec.",
+        );
+      }
       return NextResponse.json(
         {
           ok: false,
