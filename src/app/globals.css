@@ -1,26 +1,315 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --paper: #ffffff;
+  --paper-subtle: #f8fafd;
+  --ink: #223c64;
+  --ink-muted: #4b6587;
+  --ink-stroke: #567aa1;
+  --sun: #ffd866;
+  --sun-deep: #f4c13a;
+  --sun-soft: #fff0b8;
+  --sky: #9ecff5;
+  --sky-deep: #78b4e3;
+  --sky-soft: #d5ecfc;
+  --blush: #f28ba2;
+  --blush-soft: #fde2e8;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-paper: var(--paper);
+  --color-paper-subtle: var(--paper-subtle);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-stroke: var(--ink-stroke);
+  --color-sun: var(--sun);
+  --color-sun-deep: var(--sun-deep);
+  --color-sun-soft: var(--sun-soft);
+  --color-sky: var(--sky);
+  --color-sky-deep: var(--sky-deep);
+  --color-sky-soft: var(--sky-soft);
+  --color-blush: var(--blush);
+  --color-blush-soft: var(--blush-soft);
+
+  --font-display: var(--font-display), "Comic Sans MS", cursive, sans-serif;
+  --font-hand: var(--font-hand), "Comic Sans MS", cursive, sans-serif;
+  --font-sans: var(--font-hand), system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* Uniform crisp white drawing-paper canvas across every section */
+html,
+body {
+  background-color: var(--paper);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)' opacity='0.035'/%3E%3C/svg%3E");
+  background-attachment: fixed;
+  color: var(--ink);
+}
+
+/* Chalk text & SVG filter helpers */
+.chalk-text {
+  filter: url(#chalk-text);
+}
+
+.chalk-body {
+  filter: url(#chalk-text-soft);
+}
+
+.chalk-stroke {
+  filter: url(#chalk-stroke);
+}
+
+.chalk-fill {
+  filter: url(#chalk-fill);
+}
+
+/*
+ * Tailwind-friendly chalk border containers:
+ * Combine directly with any Tailwind spacing, radius, width, or grid classes.
+ */
+.chalk-box {
+  position: relative;
+  background-color: #ffffff;
+}
+
+.chalk-box::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border: 3px solid var(--chalk-border, var(--ink-stroke));
+  border-radius: inherit;
+  pointer-events: none;
+  filter: url(#chalk-stroke);
+}
+
+.chalk-box-sun {
+  --chalk-border: #d3a12d;
+  background-color: #fffbf0;
+}
+
+.chalk-box-sky {
+  --chalk-border: #78b4e3;
+  background-color: #f4faff;
+}
+
+.chalk-box-blush {
+  --chalk-border: #e57a93;
+  background-color: #fff6f8;
+}
+
+/* Tailwind-friendly chalk pills */
+.chalk-pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  z-index: 0;
+}
+
+.chalk-pill::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  z-index: -2;
+  background-color: var(--chalk-pill-bg, #ffffff);
+  filter: var(--chalk-pill-fill-filter, none);
+}
+
+.chalk-pill::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  z-index: -1;
+  border: 2.5px solid var(--chalk-pill-border, var(--ink-stroke));
+  pointer-events: none;
+  filter: url(#chalk-stroke);
+}
+
+.chalk-pill-sky {
+  --chalk-pill-bg: #cbe5f9;
+  --chalk-pill-border: #78b4e3;
+  --chalk-pill-fill-filter: url(#chalk-fill);
+}
+
+.chalk-pill-sun {
+  --chalk-pill-bg: #ffd866;
+  --chalk-pill-border: #d3a12d;
+  --chalk-pill-fill-filter: url(#chalk-fill);
+}
+
+.chalk-pill-blush {
+  --chalk-pill-bg: #fde2e8;
+  --chalk-pill-border: #e57a93;
+  --chalk-pill-fill-filter: url(#chalk-fill);
+}
+
+.chalk-pill-outline-sky {
+  --chalk-pill-bg: #ffffff;
+  --chalk-pill-border: #78b4e3;
+}
+
+.chalk-pill-outline-sun {
+  --chalk-pill-bg: #ffffff;
+  --chalk-pill-border: #e0b23d;
+}
+
+/* Yellow dry-brush chalk highlighter behind headlines */
+.chalk-highlight {
+  position: relative;
+  display: inline-block;
+  z-index: 0;
+  padding: 0.05em 0.42em;
+}
+
+.chalk-highlight::before {
+  content: "";
+  position: absolute;
+  inset: 0.04em -0.14em 0.02em -0.14em;
+  z-index: -1;
+  background: linear-gradient(
+    94deg,
+    rgba(255, 217, 102, 0.9) 0%,
+    rgba(255, 226, 122, 0.96) 52%,
+    rgba(255, 210, 88, 0.88) 100%
+  );
+  border-radius: 22px 28px 18px 26px / 18px 22px 20px 18px;
+  transform: rotate(-1deg);
+  filter: url(#chalk-brush);
+}
+
+/* Tactile chalk CTA buttons */
+.chalk-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  border-radius: 9999px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--ink);
+  z-index: 0;
+  cursor: pointer;
+  transition: transform 150ms ease;
+}
+
+.chalk-btn:hover {
+  transform: translateY(-2px) rotate(-0.7deg);
+}
+
+.chalk-btn:active {
+  transform: translateY(0px);
+}
+
+.chalk-btn:disabled {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.chalk-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  z-index: -2;
+  background-color: var(--chalk-btn-bg, #ffffff);
+  filter: var(--chalk-btn-fill-filter, none);
+}
+
+.chalk-btn::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  z-index: -1;
+  border: 2.8px solid var(--chalk-btn-border, var(--ink-stroke));
+  pointer-events: none;
+  filter: url(#chalk-stroke);
+}
+
+.chalk-btn-primary {
+  --chalk-btn-bg: #ffd866;
+  --chalk-btn-border: #cfa02f;
+  --chalk-btn-fill-filter: url(#chalk-fill);
+}
+
+.chalk-btn-secondary {
+  --chalk-btn-bg: #ffffff;
+  --chalk-btn-border: #567aa1;
+}
+
+/* Hand-drawn chalk form inputs */
+.chalk-input {
+  width: 100%;
+  background-color: #ffffff;
+  border: 2.2px solid var(--ink-stroke);
+  border-radius: 16px 20px 15px 19px / 18px 14px 19px 16px;
+  padding: 0.75rem 1rem;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  color: var(--ink);
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.chalk-input::placeholder {
+  color: rgba(75, 101, 135, 0.58);
+  font-style: italic;
+}
+
+.chalk-input:focus {
+  outline: none;
+  border-color: var(--ink);
+  box-shadow: 0 0 0 3px rgba(255, 216, 102, 0.45);
+}
+
+/* Gentle animations */
+@keyframes chalk-float {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(1.5deg);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@keyframes chalk-float-reverse {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(6px) rotate(-1.5deg);
+  }
+}
+
+@keyframes section-reveal {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.chalk-float-slow {
+  animation: chalk-float 6.5s ease-in-out infinite;
+}
+
+.chalk-float-reverse {
+  animation: chalk-float-reverse 7.5s ease-in-out infinite;
+}
+
+.animate-section-reveal {
+  animation: section-reveal 260ms ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chalk-float-slow,
+  .chalk-float-reverse,
+  .animate-section-reveal {
+    animation: none;
+  }
 }
