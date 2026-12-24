@@ -4,8 +4,40 @@ export const EVENT_CONFIG = {
   year: "2026",
   dateLabel: "Wed, 30 December 2026",
   placeLabel: "Viskal Office",
-  rundownLabel: "To Be Announced",
+  rundownLabel: "13.00 – 17.30",
   dressCodeLabel: "Pajamas / Sleepwear",
+  rundown: [
+    {
+      time: "13.00 – 13.30",
+      title: "Team Grouping and Briefing",
+      accent: "sky" as const,
+    },
+    {
+      time: "13.30 – 15.00",
+      title: "HR Session and Games",
+      accent: "sun" as const,
+    },
+    {
+      time: "15.00 – 16.00",
+      title: "Employee and Division Session",
+      accent: "sky" as const,
+    },
+    {
+      time: "16.00 – 16.30",
+      title: "Gift Exchange",
+      accent: "blush" as const,
+    },
+    {
+      time: "16.30 – 16.40",
+      title: "Closing and Photo Session",
+      accent: "sky" as const,
+    },
+    {
+      time: "16.40 – 17.30",
+      title: "Makan-makan till drop",
+      accent: "sun" as const,
+    },
+  ],
   introParagraph1:
     "Time flies so fast!! Through all the challenges, little wins, and countless Viskal moments, we've made it through another year together!!",
   introParagraph2:
@@ -98,6 +130,7 @@ export const EVENT_CONFIG = {
 export const NAV_ITEMS = [
   { href: "#cover", label: "Viskal End Year Party", highlight: "sky" as const },
   { href: "#details", label: "Event Details", highlight: null },
+  { href: "#rundown", label: "Rundown", highlight: null },
   { href: "#gift-exchange", label: "Gift Exchange", highlight: null },
   { href: "#penalties", label: "Penalties", highlight: null },
   { href: "#rsvp", label: "RSVP", highlight: "sun" as const },

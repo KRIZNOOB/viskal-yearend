@@ -6,6 +6,7 @@ import {
   Ban,
   Calendar,
   ClipboardList,
+  Clock,
   Gift,
   MapPin,
   ReceiptText,
@@ -28,6 +29,7 @@ import { EVENT_CONFIG } from "@/data/event";
 const SECTION_IDS = [
   "cover",
   "details",
+  "rundown",
   "gift-exchange",
   "penalties",
   "rsvp",
@@ -379,10 +381,98 @@ export function InvitationExperience() {
                   {EVENT_CONFIG.rundownLabel}
                 </h3>
                 <p className="chalk-body mt-2 font-display text-base italic text-ink/85">
-                  Stay tuned! The full rundown will be announced soon — and yes,
-                  our Gift Exchange session is on!
+                  Packed with team games, division sessions, gift exchange, and
+                  makan-makan till drop!{" "}
+                  <button
+                    type="button"
+                    onClick={() => handleNavigate("rundown")}
+                    className="cursor-pointer font-bold text-ink underline decoration-sun-deep decoration-2 underline-offset-4 hover:text-ink-stroke"
+                  >
+                    See full schedule
+                  </button>
                 </p>
               </div>
+            </div>
+          </section>
+
+          {/* SECTION 3: EVENT RUNDOWN */}
+          <section
+            id="rundown"
+            className="mx-auto max-w-4xl px-4 py-14 sm:px-8 sm:py-16"
+          >
+            <div className="mb-10 text-center">
+              <div className="mb-3 inline-flex rotate-1 items-center gap-2">
+                <ChalkRays className="h-5 w-5 rotate-180 text-sun-deep" />
+                <span className="chalk-pill chalk-pill-sky px-4 py-1 font-display text-sm font-extrabold text-ink">
+                  <Clock className="mr-1.5 h-4 w-4" />
+                  <span className="chalk-body">
+                    Party Schedule · {EVENT_CONFIG.rundownLabel}
+                  </span>
+                </span>
+                <ChalkRays className="h-5 w-5 text-sun-deep" />
+              </div>
+
+              <h2 className="font-display text-4xl font-extrabold text-ink sm:text-5xl">
+                <span className="chalk-text">Event </span>
+                <span className="chalk-highlight">
+                  <span className="chalk-text">Rundown</span>
+                </span>
+              </h2>
+              <div className="mx-auto mt-1.5 w-44">
+                <ChalkUnderline className="h-2.5 w-full text-sky-deep" />
+              </div>
+              <p className="chalk-body mx-auto mt-3 max-w-xl font-display text-base italic text-ink/85 sm:text-lg">
+                Here&apos;s what we have lined up to celebrate the end of the
+                year together!
+              </p>
+            </div>
+
+            <div className="space-y-4">
+              {EVENT_CONFIG.rundown.map((slot, index) => {
+                const pillClass =
+                  slot.accent === "sun"
+                    ? "chalk-pill-sun"
+                    : slot.accent === "blush"
+                      ? "chalk-pill-blush"
+                      : "chalk-pill-sky";
+                const boxAccentClass =
+                  slot.accent === "sun"
+                    ? "chalk-box-sun"
+                    : slot.accent === "blush"
+                      ? "chalk-box-blush"
+                      : "chalk-box-sky";
+
+                return (
+                  <div key={slot.time} className="flex gap-4 sm:gap-5">
+                    {/* Left Numbered Chalk Node & Dashed Line */}
+                    <div className="flex flex-col items-center">
+                      <span
+                        className={`chalk-pill ${pillClass} h-10 w-10 shrink-0 font-display text-sm font-extrabold text-ink sm:h-11 sm:w-11 sm:text-base`}
+                      >
+                        <span className="chalk-text">
+                          {String(index + 1).padStart(2, "0")}
+                        </span>
+                      </span>
+                      {index < EVENT_CONFIG.rundown.length - 1 && (
+                        <div className="my-1 w-0.5 flex-1 border-l-2 border-dashed border-ink-stroke/45" />
+                      )}
+                    </div>
+
+                    {/* Schedule Row Card */}
+                    <div
+                      className={`chalk-box ${boxAccentClass} flex flex-1 flex-col justify-between gap-2 rounded-[24px] px-5 py-4 sm:flex-row sm:items-center sm:px-6 sm:py-5`}
+                    >
+                      <h3 className="chalk-text font-display text-xl font-extrabold text-ink sm:text-2xl">
+                        {slot.title}
+                      </h3>
+                      <span className="chalk-pill chalk-pill-outline-sun w-fit shrink-0 px-4 py-1 font-display text-sm font-extrabold text-ink">
+                        <Clock className="mr-1.5 h-3.5 w-3.5 text-sun-deep" />
+                        <span className="chalk-body">{slot.time}</span>
+                      </span>
+                    </div>
+                  </div>
+                );
+              })}
             </div>
           </section>
 
