@@ -8,22 +8,22 @@ export const EVENT_CONFIG = {
   dressCodeLabel: "Pajamas / Sleepwear",
   rundown: [
     {
-      time: "13.00 – 13.30",
+      time: "13.00 – 13.15",
       title: "Team Grouping and Briefing",
       accent: "sky" as const,
     },
     {
-      time: "13.30 – 15.00",
+      time: "13.15 – 14.45",
       title: "HR Session and Games",
       accent: "sun" as const,
     },
     {
-      time: "15.00 – 16.00",
+      time: "14.45 – 15.45",
       title: "Employee and Division Session",
       accent: "sky" as const,
     },
     {
-      time: "16.00 – 16.30",
+      time: "15.45 – 16.30",
       title: "Gift Exchange",
       accent: "blush" as const,
     },
