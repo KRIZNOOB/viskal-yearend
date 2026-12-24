@@ -14,11 +14,25 @@ import {
   Sparkles,
 } from "lucide-react";
 import {
+  ChalkArc,
+  ChalkBalloon,
+  ChalkBunting,
   ChalkCalendarIcon,
+  ChalkChampagne,
   ChalkCheckCircleIcon,
+  ChalkConfettiPiece,
+  ChalkDivider,
+  ChalkGiftBox,
   ChalkHeroDecor,
+  ChalkMegaphone,
+  ChalkMoonStars,
+  ChalkPartyHat,
   ChalkRays,
+  ChalkRibbonBottomLeft,
+  ChalkRibbonBottomRight,
+  ChalkRibbonLeft,
   ChalkSmiley,
+  ChalkSparkle4,
   ChalkStar,
   ChalkUnderline,
 } from "@/components/doodles/SketchDoodles";
@@ -289,12 +303,49 @@ export function InvitationExperience() {
           SECTIONS REVEALED WHEN USER OPENS THE INVITATION
          ========================================================= */}
       {isOpened && (
-        <main className="animate-section-reveal relative z-10">
+        <main className="animate-section-reveal relative z-10 overflow-x-clip">
+          {/* Festive chalk pennant bunting opening the content area */}
+          <div className="px-4 pt-2">
+            <ChalkBunting className="mx-auto h-14 w-full max-w-2xl sm:h-16" />
+          </div>
+
           {/* SECTION 2: EVENT DETAILS */}
           <section
             id="details"
-            className="mx-auto max-w-5xl px-4 py-14 sm:px-8 sm:py-16"
+            className="relative w-full overflow-hidden py-12 sm:py-16"
           >
+            {/* Full-bleed side chalk doodles (visible from md: so laptops always see them) */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 hidden md:block"
+            >
+              <ChalkMoonStars className="chalk-float-slow absolute left-2 top-14 h-24 w-24 -rotate-6 opacity-90 lg:left-6 lg:h-28 lg:w-28" />
+              <ChalkConfettiPiece
+                color="#7cb8e4"
+                variant="hollow-rect"
+                className="absolute left-6 top-[48%] h-5 w-6 rotate-45 opacity-85 lg:left-12"
+              />
+              <ChalkRibbonLeft className="absolute -left-2 bottom-10 h-24 w-24 text-sky-deep/75 lg:left-3" />
+              <ChalkConfettiPiece
+                color="#f5c33b"
+                variant="dot"
+                className="absolute left-10 top-[34%] h-4 w-4 opacity-85"
+              />
+
+              <ChalkBalloon
+                color="#ffd866"
+                className="chalk-float-reverse absolute right-2 top-16 h-28 w-20 rotate-6 opacity-90 lg:right-7"
+              />
+              <ChalkStar className="chalk-float-slow absolute right-5 top-[54%] h-11 w-11 rotate-12 text-sun-deep/90 lg:right-10" />
+              <ChalkConfettiPiece
+                color="#f28ba2"
+                variant="triangle"
+                className="absolute right-8 bottom-16 h-5 w-5 -rotate-12 opacity-85 lg:right-14"
+              />
+              <ChalkSparkle4 className="absolute right-4 bottom-32 h-8 w-8 text-sky-deep/80 lg:right-8" />
+            </div>
+
+            <div className="relative z-10 mx-auto max-w-5xl px-4 sm:px-8">
             <div className="mb-10 text-center">
               <div className="mb-3 inline-flex -rotate-1 items-center gap-2">
                 <ChalkRays className="h-5 w-5 rotate-180 text-sun-deep" />
@@ -357,7 +408,8 @@ export function InvitationExperience() {
               </div>
 
               {/* Dresscode */}
-              <div className="chalk-box chalk-box-blush rounded-[28px] p-6 sm:p-7">
+              <div className="chalk-box chalk-box-blush relative overflow-hidden rounded-[28px] p-6 sm:p-7">
+                <ChalkMoonStars className="pointer-events-none absolute -right-2 -top-2 h-20 w-20 rotate-6 opacity-80" />
                 <span className="chalk-pill chalk-pill-blush mb-4 px-3.5 py-1 font-display text-xs font-extrabold text-ink">
                   <Shirt className="mr-1.5 h-4 w-4" />
                   <span className="chalk-body">Dress Code</span>
@@ -393,13 +445,44 @@ export function InvitationExperience() {
                 </p>
               </div>
             </div>
+            </div>
           </section>
+
+          <ChalkDivider />
 
           {/* SECTION 3: EVENT RUNDOWN */}
           <section
             id="rundown"
-            className="mx-auto max-w-4xl px-4 py-14 sm:px-8 sm:py-16"
+            className="relative w-full overflow-hidden py-14 sm:py-16"
           >
+            {/* Full-bleed side chalk doodles */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 hidden md:block"
+            >
+              <ChalkPartyHat className="chalk-float-slow absolute right-3 top-14 h-24 w-24 rotate-12 opacity-90 lg:right-10 lg:h-28 lg:w-28" />
+              <ChalkConfettiPiece
+                color="#f28ba2"
+                variant="rect"
+                className="absolute right-8 top-[46%] h-4 w-5 rotate-30 opacity-85 lg:right-16"
+              />
+              <ChalkRibbonBottomRight className="absolute -right-2 bottom-6 h-28 w-32 text-sun-deep/75 lg:right-2" />
+              <ChalkSparkle4 className="absolute right-12 bottom-36 h-8 w-8 text-sky-deep/85" />
+
+              <ChalkBalloon
+                color="#a7d5f7"
+                className="chalk-float-reverse absolute left-3 top-20 h-28 w-20 -rotate-6 opacity-90 lg:left-10"
+              />
+              <ChalkStar className="chalk-float-slow absolute left-6 top-[56%] h-10 w-10 -rotate-12 text-sun-deep/85 lg:left-14" />
+              <ChalkConfettiPiece
+                color="#f5c33b"
+                variant="hollow-rect"
+                className="absolute left-12 bottom-20 h-5 w-6 -rotate-30 opacity-85 lg:left-20"
+              />
+              <ChalkArc className="absolute left-3 bottom-8 h-10 w-16 text-sky-deep/80 lg:left-8" />
+            </div>
+
+            <div className="relative z-10 mx-auto max-w-4xl px-4 sm:px-8">
             <div className="mb-10 text-center">
               <div className="mb-3 inline-flex rotate-1 items-center gap-2">
                 <ChalkRays className="h-5 w-5 rotate-180 text-sun-deep" />
@@ -474,13 +557,44 @@ export function InvitationExperience() {
                 );
               })}
             </div>
+            </div>
           </section>
 
-          {/* SECTION 3: GIFT EXCHANGE CRITERIA & SUBMISSION NOTES */}
+          <ChalkDivider />
+
+          {/* SECTION 4: GIFT EXCHANGE CRITERIA & SUBMISSION NOTES */}
           <section
             id="gift-exchange"
-            className="mx-auto max-w-5xl px-4 py-14 sm:px-8 sm:py-16"
+            className="relative w-full overflow-hidden py-14 sm:py-16"
           >
+            {/* Full-bleed side chalk doodles */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 hidden md:block"
+            >
+              <ChalkGiftBox className="chalk-float-slow absolute left-2 top-16 h-24 w-24 -rotate-6 opacity-90 lg:left-7 lg:h-28 lg:w-28" />
+              <ChalkConfettiPiece
+                color="#f28ba2"
+                variant="rect"
+                className="absolute left-8 top-[42%] h-4 w-5 rotate-35 opacity-85 lg:left-14"
+              />
+              <ChalkStar className="chalk-float-reverse absolute left-4 top-[64%] h-11 w-11 -rotate-12 text-sun-deep/85 lg:left-10" />
+              <ChalkRibbonBottomLeft className="absolute -left-2 bottom-8 h-20 w-40 text-sun-deep/70" />
+
+              <ChalkBalloon
+                color="#f7b2c2"
+                className="chalk-float-slow absolute right-2 top-24 h-28 w-20 rotate-6 opacity-90 lg:right-7"
+              />
+              <ChalkConfettiPiece
+                color="#7cb8e4"
+                variant="hollow-rect"
+                className="absolute right-8 top-[48%] h-5 w-6 -rotate-35 opacity-85 lg:right-14"
+              />
+              <ChalkSparkle4 className="absolute right-5 top-[68%] h-9 w-9 text-sky-deep/85 lg:right-10" />
+              <ChalkStar className="chalk-float-reverse absolute right-8 bottom-16 h-9 w-9 rotate-12 text-sun-deep/85 lg:right-14" />
+            </div>
+
+            <div className="relative z-10 mx-auto max-w-5xl px-4 sm:px-8">
             <div className="mb-10 text-center">
               <div className="mb-3 inline-flex rotate-1 items-center gap-2">
                 <ChalkRays className="h-5 w-5 rotate-180 text-sun-deep" />
@@ -508,15 +622,17 @@ export function InvitationExperience() {
             </div>
 
             {/* Highlighted Price Callout */}
-            <div className="chalk-box chalk-box-sun mb-8 rounded-[28px] p-6 text-center sm:p-8">
-              <div className="flex flex-wrap items-center justify-center gap-2">
+            <div className="chalk-box chalk-box-sun relative mb-8 overflow-hidden rounded-[28px] p-6 text-center sm:p-8">
+              <ChalkGiftBox className="pointer-events-none absolute -left-2 -bottom-2 hidden h-20 w-20 -rotate-12 opacity-85 sm:block" />
+              <ChalkPartyHat className="pointer-events-none absolute -right-1 -top-2 hidden h-20 w-20 rotate-12 opacity-85 sm:block" />
+              <div className="relative z-10 flex flex-wrap items-center justify-center gap-2">
                 <ChalkStar className="h-8 w-8 text-sun-deep" />
                 <p className="chalk-text font-display text-2xl font-extrabold text-ink sm:text-3xl">
                   {EVENT_CONFIG.giftExchange.priceRange}
                 </p>
                 <ChalkStar className="h-8 w-8 text-sun-deep" />
               </div>
-              <p className="chalk-text mt-1 font-display text-base font-extrabold tracking-wide text-ink-stroke sm:text-lg">
+              <p className="chalk-text relative z-10 mt-1 font-display text-base font-extrabold tracking-wide text-ink-stroke sm:text-lg">
                 {EVENT_CONFIG.giftExchange.priceNote}
               </p>
             </div>
@@ -589,13 +705,37 @@ export function InvitationExperience() {
                 ))}
               </ul>
             </div>
+            </div>
           </section>
 
-          {/* SECTION 4: PENALTIES */}
+          <ChalkDivider />
+
+          {/* SECTION 5: PENALTIES */}
           <section
             id="penalties"
-            className="mx-auto max-w-5xl px-4 py-14 sm:px-8 sm:py-16"
+            className="relative w-full overflow-hidden py-14 sm:py-16"
           >
+            {/* Full-bleed side chalk doodles */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 hidden md:block"
+            >
+              <ChalkSparkle4 className="chalk-float-slow absolute right-4 top-16 h-10 w-10 text-blush/85 lg:right-10" />
+              <ChalkConfettiPiece
+                color="#f5c33b"
+                variant="hollow-rect"
+                className="absolute right-10 bottom-16 h-5 w-6 rotate-45 opacity-85 lg:right-16"
+              />
+              <ChalkStar className="chalk-float-reverse absolute left-4 top-16 h-10 w-10 -rotate-12 text-sun-deep/85 lg:left-10" />
+              <ChalkConfettiPiece
+                color="#f28ba2"
+                variant="triangle"
+                className="absolute left-10 top-[52%] h-5 w-5 rotate-12 opacity-85 lg:left-16"
+              />
+              <ChalkArc className="absolute left-3 bottom-10 h-10 w-16 -rotate-12 text-sky-deep/80 lg:left-8" />
+            </div>
+
+            <div className="relative z-10 mx-auto max-w-5xl px-4 sm:px-8">
             <div className="mb-10 text-center">
               <div className="mb-3 inline-flex -rotate-1 items-center gap-2">
                 <span className="chalk-pill chalk-pill-blush px-4 py-1 font-display text-sm font-extrabold text-ink">
@@ -652,13 +792,44 @@ export function InvitationExperience() {
                 </span>
               </div>
             </div>
+            </div>
           </section>
 
-          {/* SECTION 5: RSVP FORM & FOOTER SIGN-OFF */}
+          <ChalkDivider />
+
+          {/* SECTION 6: RSVP FORM & FOOTER SIGN-OFF */}
           <section
             id="rsvp"
-            className="mx-auto max-w-3xl px-4 pb-20 pt-14 sm:px-8 sm:pt-16"
+            className="relative w-full overflow-hidden pb-20 pt-14 sm:pt-16"
           >
+            {/* Full-bleed side chalk doodles */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 hidden md:block"
+            >
+              <ChalkMegaphone className="chalk-float-slow absolute left-2 top-24 h-28 w-28 -rotate-6 opacity-90 lg:left-8 lg:h-32 lg:w-32" />
+              <ChalkStar className="absolute left-6 top-[60%] h-10 w-10 -rotate-12 text-sun-deep/85 lg:left-14" />
+              <ChalkRibbonBottomLeft className="absolute -left-2 bottom-4 h-22 w-44 text-sun-deep/80" />
+              <ChalkConfettiPiece
+                color="#f28ba2"
+                variant="rect"
+                className="absolute left-12 top-14 h-4 w-5 rotate-30 opacity-85 lg:left-20"
+              />
+
+              <ChalkBalloon
+                color="#ffd866"
+                className="chalk-float-slow absolute right-4 top-16 h-28 w-20 rotate-6 opacity-90 lg:right-12"
+              />
+              <ChalkChampagne className="chalk-float-reverse absolute right-2 bottom-24 h-36 w-32 opacity-90 lg:right-8 lg:h-40 lg:w-36" />
+              <ChalkConfettiPiece
+                color="#7cb8e4"
+                variant="hollow-rect"
+                className="absolute right-10 top-[46%] h-5 w-6 rotate-40 opacity-85 lg:right-20"
+              />
+              <ChalkRibbonBottomRight className="absolute -right-2 bottom-2 h-28 w-32 text-sun-deep/80" />
+            </div>
+
+            <div className="relative z-10 mx-auto max-w-3xl px-4 sm:px-8">
             <div className="mb-8 text-center">
               <div className="mb-3 inline-flex items-center gap-2">
                 <ChalkRays className="h-5 w-5 rotate-180 text-sun-deep" />
@@ -699,6 +870,7 @@ export function InvitationExperience() {
                 · {EVENT_CONFIG.signOff.role}
               </p>
             </footer>
+            </div>
           </section>
         </main>
       )}
